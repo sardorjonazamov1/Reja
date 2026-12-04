@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <h1>Reja va Maqsadlar</h1>
+    <div class="container">
+      <!-- class="w--full py-0 px-5 mx-auto" -->
+      <form class="form" action="/create-item" method="post">
+        <!-- class="flex flex-col gap-3 mw-[350px] bg-white p-5 rounded-[20px] relative mx-auto" -->
+        <p class="title">Register</p>
+        <!-- class="text-[28px] text-[#299764] font-[700]  relative flex items-center pl-8 :before " -->
+        <p class="message">Signup now and get full access to our app.</p>
+        <div class="flex">
+          <label>
+            <input required="" placeholder="" type="text" class="input" name="firstname" />
+            <span>Firstname</span>
+          </label>
+
+          <label>
+            <input required="" placeholder="" type="text" class="input" name="lastname" />
+            <span>Lastname</span>
+          </label>
+        </div>
+
+       <!--  <label>
+          <input required="" placeholder="" type="email" class="input" name="item" />
+          <span>Email</span>
+        </label>
+
+        <label>
+          <input required="" placeholder="" type="password" class="input" name="item"/>
+          <span>Password</span>
+        </label>
+        <label>
+          <input required="" placeholder="" type="password" class="input" name="item"/>
+          <span>Confirm password</span>
+        </label> -->
+        <button class="submit">Submit</button>
+        <p class="signin">Already have an acount ? <a href="#">Signin</a></p>
+      </form>
+    </div>
+  </body>
+</html>
