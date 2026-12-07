@@ -2,14 +2,14 @@ console.log("Server is running...");
 const express = require("express");
 const app = express();
 
-const path = require("path");
+// const path = require("path");
 //MongoDB chaqirish
 const db = require("./server").db();
 /* mongodb+srv://sardorjonazamov3101_db_user:SardorjonAzamov31Khusan01Ugli@cluster0.no3qui1.mongodb.net/Reja
  */
 // 1 Kirish code
-app.use(express.static("public"));
 //app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -43,6 +43,7 @@ app.post("/create-item", (req, res) => {
     }
   });
 });
+
 app.get("/", function (req, res) {
   db.collection("plans")
     .find()
@@ -56,3 +57,4 @@ app.get("/", function (req, res) {
       }
     });
 });
+module.exports = app;
