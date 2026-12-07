@@ -31,12 +31,12 @@ app.post("/create-item", (req, res) => {
     res.json({ test: "Success" });
 });
 app.get("/", function (req, res) {
-  res.render("project");
+  res.render("rejalar");
 });
 
 const server = http.createServer(app);
 let PORT = 3000;
 
 server.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}, http://localhost:${PORT}`);
 });

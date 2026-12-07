@@ -1,12 +1,32 @@
 //MITASK
+//Masala izohi
+//TASK B:
 
+//Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+//MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+
+//Masala yechimi:
+function countDigits(string) {
+  let count = 0;
+  for (let i = 0; i < string.length; i++) {
+    if (string[i] >= "0" && string[i] <= "9") {
+      count++;
+    } /* else {
+        console.log("The text you entered does not contain any digits."); //bolmas ekan
+    } */
+  }
+  return count;
+}
+
+console.log(countDigits("ad2a54y79wet0sfgb9"));
+console.log(countDigits("adyfurdcaywetsfg"));
 //MASALANI IZOHI
 //A - Task
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
 //MASALAN countLetter("e", "engineer") 3ni return qiladi.
 
 //Masalani yechimi
-function countLetter(letter, word) {
+/* function countLetter(letter, word) {
   let count = 0;
   let i = 0;
 
@@ -22,7 +42,7 @@ function countLetter(letter, word) {
 
 console.log(countLetter("e", "engineer"));
 console.log(countLetter("a", "engineer"));
-console.log(countLetter("n", "engineer")); 
+console.log(countLetter("n", "engineer"));  */
 /* 
 function countLetter(letter, word) {
   let count = 0;
@@ -40,9 +60,6 @@ console.log(countLetter("e", "engineer")); // 3
 console.log(countLetter("a", "engineer")); // 0
 
  */
-
-
-
 
 //Uyga vazifa
 /* 
@@ -108,8 +125,6 @@ console.log("passed here ---1");
 }
 */
 
-
-
 //Then and catch method
 /* console.log("passed here --- 0");
 giveAdvice(25)
@@ -120,8 +135,6 @@ giveAdvice(25)
 });
 console.log("passed here --- 1"); 
  */
-
-
 
 //Async and await method
 /* async function run() {
