@@ -29,12 +29,30 @@ app.get("/gift", function(req, res) {
 });
  */
 app.post("/create-item", (req, res) => {
-    console.log(req.body);
-    //console.log(req);
-    res.json({ test: "Success" });
+  console.log(req.body);
+  /* //console.log(req);
+    res.end("Success"); */
+  const new_reja = req.body.reja;
+  db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+    if (err) {
+      console.log(err);
+      res.end("Something went wrong");
+    } else {
+      console.log(data);
+      res.end("Successfully added!");
+    }
+  });
 });
 app.get("/", function (req, res) {
-  res.render("rejalar");
+  db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+      if (err) {
+        console.log(err);
+        res.end("Something went wrong!");
+      } else {
+        console.log(data);
+        res.render("reja", { items: data });
+      }
+    });
 });
-
-

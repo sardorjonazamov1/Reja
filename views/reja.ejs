@@ -37,7 +37,7 @@
         >
           <input
             type="text"
-            id="item"
+            id="reja"
             autofocus
             autocomplete="off"
             class="form-control mr-3"
@@ -52,6 +52,20 @@
           </button>
         </form>
       </div>
+      <%= items[0].reja %>
+      <%= items[1].reja %>
+      <ul id="item-list" class="list-group pb-5">
+        <li
+        class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
+        <spam>
+          <div>
+            <button class="edit-me btn btn-secondary btn-sm mr-1">
+              O'zgartirish
+            </button>
+          </div>
+        </spam>
+      </li>
+      </ul>
       <button id="clean-all" class="btn btn-danger" style="border-radius: 20px; background-color:red; color: white; border: none">
         Hamma rejalarni o'chirish
       </button>
