@@ -26,8 +26,9 @@
   </head>
   <body style="background-color: #b8bbd1">
     <div class="container">
-      <h1 class="display-4 text-center py-1">Reja va Maqsadlar</h1>
-      <div class="jumbotron p-3 shadow-sm">
+      <h1 class="display-4 text-center py-1" style="padding: 2 0 2 0;">Reja va Maqsadlar</h1>
+      <div class="jumbotron p-3 shadow-sm"
+      style="padding: 15px; box-shadow: 2px; background-color: #fff; border-radius: 15px;">
         <!-- class="w--full py-0 px-5 mx-auto" -->
         <form
           id="create-form"
@@ -37,18 +38,18 @@
         >
           <input
             type="text"
-            id="reja"
+            id="create-field"
             name="reja"
             autofocus
             autocomplete="off"
             class="form-control mr-3"
             type="text"
-            style="flex: 1"
+            style="flex: 1; margin-right: 15px;"
           />
           <button
             class="btn btn-primary"
             style="
-              border-radius: 20px;
+              border-radius: 12px;
               background-color: rgb(86, 86, 218);
               color: white;
               border: none;
@@ -58,16 +59,22 @@
           </button>
         </form>
       </div>
-      <ul id="item-list" class="list-group pb-5">
+      <ul id="item-list" class="list-group" style="margin-top: 20px;">
         <% items.map(function(item) { %>
           <li
             class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
             <span class="item-text"><%=item.reja%></span>
             <div>
-              <button data-id="<%=item._id%>" class="edit-me btn btn-secondary btn-sm mr-1">
+              <button data-id="<%=item._id%>" class="edit-me btn btn-secondary btn-sm mr-1" style="border-radius: 15px; background-color: #9899a0; color: white; border: none;">
                 O'zgartirish
               </button>
-              <button data-id="<%=item._id%>" class="delete-me btn btn-danger btn-sm">O'chirish</button>
+              <button data-id="<%=item._id%>" class="delete-me btn btn-danger btn-sm"
+              style="
+          border-radius: 15px;
+          background-color: red;
+          color: white;
+          border: none;
+        ">O'chirish</button>
             </div>
           </li>
         <%})%>
@@ -76,13 +83,16 @@
         id="clean-all"
         class="btn btn-danger"
         style="
-          border-radius: 20px;
+          border-radius: 15px;
           background-color: red;
           color: white;
           border: none;
+          margin-top: 20px;
         ">
         Hamma rejalarni o'chirish
       </button>
     </div>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="/browser.js"></script>
   </body>
 </html>

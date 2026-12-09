@@ -1,4 +1,85 @@
 //MITASK
+//TASK C
+//Masala izohi:
+
+
+/* Shunday class tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
+MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud! 
+*/
+
+ 
+//Masala yechimi:
+const moment = require('moment');
+//console.log(moment().format( 'HH:mm:ss'));
+const time = moment().format('HH:mm:ss');
+
+class Shop {
+  //state
+  bread;
+  orangeJuice;
+  meat;
+  //constructor
+  constructor(bread, orangeJuice, meat) {
+    this.bread = bread;
+    this.orangeJuice = orangeJuice;
+    this.meat = meat;
+  }
+
+  //methods
+  reportRemainings() {
+
+  console.log(`At ${time}, we have ${this.bread} breads, ${this.orangeJuice} bottles of Orange Juice and ${this.meat} kg of meat available for sale!`);
+   /* console.log(result);
+   return result; */
+  }
+  recieveProduct(product, amount) {
+    if(['bread','meat'].includes(product)) {
+      this[product] += amount;
+      console.log(`At ${time}, We received ${amount} ${product}, and now we have ${this[product]} ${product}`);
+      this.reportRemainings();
+    } else if(['Orange Juice'].includes(product)) {
+      this.orangeJuice += amount;
+      console.log(`At ${time}, We received ${amount} bottles of ${product}, and now we have ${this.orangeJuice} bottles of ${product}`);
+      this.reportRemainings();
+    } else {
+      console.log(`We can not receive ${product},since we do not have the refrigerator that is designed to keep it!`);
+      
+    }
+    return;
+  }
+  sellProduct(product, amount){
+    if(['bread','meat'].includes(product)) {
+
+      this[product] -= amount;
+      console.log(` At ${time}, We sold ${amount} ${product}, and we have ${this[product]} ${product} left at shop.`);
+      this.reportRemainings();
+    } else if(['Orange Juice'].includes(product)) {
+
+      this.orangeJuice -= amount;
+
+      console.log(`At ${time}, We sold ${amount} bottles of ${product},//and now we have ${this.orangeJuice} bottles of ${product} left at shop.`); 
+      this.reportRemainings();
+
+    } else {
+
+      console.log(`We can not sell you ${product},since we do not have it!`);
+    }
+    return;
+  }
+};
+const shop1 = new Shop (30, 50, 17);
+const shop2 = new Shop (150, 200, 80);
+
+//shop1.reportRemainings();
+//shop2.reportRemainings();
+shop1.recieveProduct('Orange Juice', 20);
+//shop1.sellProduct('Orange Juice', 20);
+//shop2.recieveProduct('bread', 30);
+//shop2.sellProduct('bread', 30);
+
+
+
+
 //Masala izohi
 //TASK B:
 
@@ -6,20 +87,19 @@
 //MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
 //Masala yechimi:
-function countDigits(string) {
+/* function countDigits(string) {
   let count = 0;
   for (let i = 0; i < string.length; i++) {
     if (string[i] >= "0" && string[i] <= "9") {
       count++;
-    } /* else {
-        console.log("The text you entered does not contain any digits."); //bolmas ekan
-    } */
+    }
+    } 
   }
   return count;
 }
 
 console.log(countDigits("ad2a54y79wet0sfgb9"));
-console.log(countDigits("adyfurdcaywetsfg"));
+console.log(countDigits("adyfurdcaywetsfg")); */
 //MASALANI IZOHI
 //A - Task
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.

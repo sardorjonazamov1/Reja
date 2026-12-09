@@ -16,7 +16,6 @@ mongodb.connect(
     else {
       console.log("MongoDb connection is Successful!");
       module.exports = client;
-
       const app = require("./app");
       const server = http.createServer(app);
       let PORT = 3000;
@@ -27,5 +26,5 @@ mongodb.connect(
         );
       });
     }
-  },
+  }, 
 );
