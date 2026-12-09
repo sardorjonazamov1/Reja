@@ -1,7 +1,7 @@
 console.log("Server is running...");
 const express = require("express");
 const app = express();
-
+const mongodb = require("mongodb");
 // const path = require("path");
 //MongoDB chaqirish
 const db = require("./server").db();
@@ -37,6 +37,13 @@ app.post("/create-item", (req, res) => {
     console.log(data.ops);
     res.json(data.ops[0]);
   });
+});
+app.post("/delete-item", (req,res) => {
+  const id = req.body.id;
+  db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id)}, function(err, data){
+    res.json({state: "success"});
+  })
+  
 });
 
 app.get("/", function (req, res) {
