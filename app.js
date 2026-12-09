@@ -46,6 +46,7 @@ app.post("/delete-item", (req,res) => {
   
 });
 
+
 app.get("/", function (req, res) {
   console.log('user entered /')
   db.collection("plans")
