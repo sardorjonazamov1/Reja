@@ -18,7 +18,6 @@ app.use(express.urlencoded({ extended: true }));
 app.set("views", "views");
 app.set("view engine", "ejs");
 
-
 // 4 Routes code
 /* app.get("/hello", function(req, res) {
   res.end(`<h1>Hello World</h1>`);
@@ -28,27 +27,46 @@ app.get("/gift", function(req, res) {
 });
  */
 app.post("/create-item", (req, res) => {
-  console.log('user entered /create-item');
+  console.log("user entered /create-item");
   console.log(req.body);
   //console.log(req);
-   //res.end("Success");
+  //res.end("Success");
   const new_reja = req.body.reja;
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
     console.log(data.ops);
     res.json(data.ops[0]);
   });
 });
-app.post("/delete-item", (req,res) => {
+app.post("/delete-item", (req, res) => {
   const id = req.body.id;
-  db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id)}, function(err, data){
-    res.json({state: "success"});
-  })
-  
+  db.collection("plans").deleteOne(
+    { _id: new mongodb.ObjectId(id) },
+    function (err, data) {
+      res.json({ state: "success" });
+    },
+  );
 });
-
-
+app.post("/edit-item", (req, res) => {
+  const data = req.body;
+  console.log(data);
+  db.collection("plans").findOneAndUpdate(
+    { _id: new mongodb.ObjectId(data.id) },
+    { $set: { reja: data.new_input } },
+    function (err, date) {
+      res.json({ state: "success" });
+    },
+  );
+  //res.end("done");
+});
+app.post("/delete-all", (req, res) => {
+  if (req.body.delete_all) {
+    db.collection("plans").deleteMany(function () {
+      res.json({ state: "hamma rejalar ochirildi!" });
+    });
+  }
+});
 app.get("/", function (req, res) {
-  console.log('user entered /')
+  console.log("user entered /");
   db.collection("plans")
     .find()
     .toArray((err, data) => {
@@ -57,9 +75,8 @@ app.get("/", function (req, res) {
         res.end("Something went wrong!");
       } else {
         console.log(data);
-        res.render("reja",{ items: data});//
+        res.render("reja", { items: data }); //
       }
     });
-
 });
-module.exports = app;
+module.exports = app; 

@@ -1,7 +1,7 @@
-console.log('FrontEnd JS ishga tushdi.');
+console.log("FrontEnd JS ishga tushdi.");
 
 function itemTemplate(item) {
-    return `<li
+  return `<li
             class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
             <span class="item-text">${item.reja}</span>
             <div>
@@ -19,46 +19,80 @@ function itemTemplate(item) {
           </li>`;
 }
 let createField = document.getElementById("create-field");
-document.getElementById("create-form").addEventListener("submit", function(e) {
-    e.preventDefault();
+document.getElementById("create-form").addEventListener("submit", function (e) {
+  e.preventDefault();
 
-
-    axios
-    .post("/create-item", {reja: createField.value }) 
+  axios
+    .post("/create-item", { reja: createField.value })
     .then((response) => {
-        document
-        .getElementById("item-list") 
+      document
+        .getElementById("item-list")
         .insertAdjacentHTML("beforeend", itemTemplate(response.data));
-        createField.value = "";
-        createField.focus();
-
+      createField.value = "";
+      createField.focus();
     })
     .catch((err) => {
-        console.log("iltimos qaytatdan urinib kuring", err);
+      console.log("iltimos qaytatdan urinib kuring", err);
     });
-}); 
+});
 
+document.addEventListener("click", function (e) {
+  //delete oper
+  console.log(e.target);
+  if (e.target.classList.contains("delete-me")) {
+    if (confirm("Aniq o'chirmoqchimisz?")) {
+      axios
+        .post("/delete-item", { id: e.target.getAttribute("data-id") })
+        .then((response) => {
+          console.log(response.data);
+          e.target.parentElement.parentElement.remove();
+        })
+        .catch((err) => {
+          console.log("iltimos qaytatdan urinib kuring");
+        });
+    }
+  }
 
-
-document.addEventListener("click", function(e) {
-    //delete oper
-    console.log(e.target)
-    if(e.target.classList.contains("delete-me")) {
-        if(confirm("Aniq o'chirmoqchimisz?")){
-          axios
-          .post("/delete-item", {id: e.target.getAttribute("data-id")})
-          .then((response) => {
+  //edit oper
+  if (e.target.classList.contains("edit-me")) {
+    let userInput = prompt(
+      "O'zgartirish kiriting",
+      e.target.parentElement.parentElement.querySelector(".item-text")
+        .innerHTML
+    );
+    if (userInput) {
+      axios
+        .post("/edit-item", {
+          id: e.target.getAttribute("data-id"),
+          new_input: userInput,
+        })
+        .then((response) => {
+          console.log(response.data);
+          e.target.parentElement.parentElement.querySelector(
+            ".item-text",
+          ).innerHTML = userInput;
+        })
+        .catch((err) => {
+          console.log("Iltimos qaytadan urinib koring!");
+        });
+        //console.log(userInput); n
+       /*  axios.post("/edit-item", {id: e.target.getAttribute("data-id"),
+            new_input: userInput,
+        }).then(response => {
             console.log(response.data);
-            e.target.parentElement.parentElement.remove();
-          })
-          .catch((err) => {
-            console.log("iltimos qaytatdan urinib kuring");
-          });
-        } 
+            e.target.parentElement.parentElement.querySelector(
+            ".item_text",
+          ).innerHTML = userInput;
+        }).catch(err => {
+            console.log("Iltimos qaytadan urinib koring!");
+        }) */
     }
+  }
+});
 
-    //edit oper
-    if(e.target.classList.contains("edit-me")) {
-        alert("Siz o'zgartirish tugmaisni bosdingiz")
-    }
-});  
+document.getElementById("clean-all").addEventListener("click", function () {
+  axios.post("/delete-all", { delete_all: true }).then((response) => {
+    alert(response.data.state);
+    document.location.reload();
+  });
+});

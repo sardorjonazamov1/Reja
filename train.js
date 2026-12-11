@@ -1,4 +1,37 @@
 //MITASK
+//TASK D
+ /* Shunday function tuzing, u 2ta string parametr ega bolsin, 
+hamda agar har ikkala string bir hil harflardan iborat bolsa 
+true aks holda false qaytarsin
+MASALAN checkContent("mitgroup", "gmtiprou") return qiladi false;
+ */
+//Masala yechimi:  
+
+
+
+
+
+
+
+
+
+
+
+
+/* function checkContent(str1, str2) {
+  if (str1.length !== str2.length) return false;
+
+  const sorted1 = str1.split("").sort().join("");
+  const sorted2 = str2.split("").sort().join("");
+
+  return sorted1 === sorted2;
+}
+
+console.log(checkContent("mitgroup", "gmtiprou")); // true
+console.log(checkContent("hello", "world"));       // false */
+
+
+
 //TASK C
 //Masala izohi:
 
@@ -8,7 +41,7 @@ MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta 
 */
 
  
-//Masala yechimi:
+/* //Masala yechimi:
 const moment = require('moment');
 //console.log(moment().format( 'HH:mm:ss'));
 const time = moment().format('HH:mm:ss');
@@ -29,8 +62,8 @@ class Shop {
   reportRemainings() {
 
   console.log(`At ${time}, we have ${this.bread} breads, ${this.orangeJuice} bottles of Orange Juice and ${this.meat} kg of meat available for sale!`);
-   /* console.log(result);
-   return result; */
+   console.log(result);
+   return result;
   }
   recieveProduct(product, amount) {
     if(['bread','meat'].includes(product)) {
@@ -76,7 +109,7 @@ shop1.recieveProduct('Orange Juice', 20);
 //shop1.sellProduct('Orange Juice', 20);
 //shop2.recieveProduct('bread', 30);
 //shop2.sellProduct('bread', 30);
-
+ */
 
 
 
@@ -93,13 +126,13 @@ shop1.recieveProduct('Orange Juice', 20);
     if (string[i] >= "0" && string[i] <= "9") {
       count++;
     }
-    } 
+    
   }
   return count;
-}
+} */
 
 console.log(countDigits("ad2a54y79wet0sfgb9"));
-console.log(countDigits("adyfurdcaywetsfg")); */
+console.log(countDigits("adyfurdcaywetsfg"));
 //MASALANI IZOHI
 //A - Task
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
