@@ -7,18 +7,7 @@ MASALAN checkContent("mitgroup", "gmtiprou") return qiladi false;
  */
 //Masala yechimi:  
 
-
-
-
-
-
-
-
-
-
-
-
-/* function checkContent(str1, str2) {
+function checkContent(str1, str2) {
   if (str1.length !== str2.length) return false;
 
   const sorted1 = str1.split("").sort().join("");
@@ -28,7 +17,7 @@ MASALAN checkContent("mitgroup", "gmtiprou") return qiladi false;
 }
 
 console.log(checkContent("mitgroup", "gmtiprou")); // true
-console.log(checkContent("hello", "world"));       // false */
+console.log(checkContent("hello", "world"));       // false
 
 
 
@@ -129,10 +118,10 @@ shop1.recieveProduct('Orange Juice', 20);
     
   }
   return count;
-} */
+}
 
 console.log(countDigits("ad2a54y79wet0sfgb9"));
-console.log(countDigits("adyfurdcaywetsfg"));
+console.log(countDigits("adyfurdcaywetsfg")); */
 //MASALANI IZOHI
 //A - Task
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
