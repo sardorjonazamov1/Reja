@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // 2 Session code
-
+ 
 //BSSR Back-end Server-Side Rendering > view yasashning traditional usuli.
 // 3 Views code
 app.set("views", "views");

@@ -1,3 +1,29 @@
+/* 
+------- HTTP vs HTTPS
+
+------- TLS
+Privacy:
+ It encrypts the data so nobody in between can read it.
+Integrity: 
+If anyone changes even one bit along the way, the change gets caught.
+Identity: 
+The site's certificate proves it really is the site it claims to be.
+
+-------- The TCP three-way handshake
+
+Before any data moves, the two sides confirm they can hear each other, a bit like "Can you hear me?" at the start of a phone call:
+
+1. SYN: Your device says, 
+"I want to connect. My starting number is X."
+2. SYN-ACK: The server says, 
+"Got it (X+1). My starting number is Y."
+3. ACK: Your device says, 
+"Got yours (Y+1)." The connection is now open.
+
+-------- comparing TLS and VPN
+--------- hashing
+ */
+
 //MITASK
 //TASK D
  /* Shunday function tuzing, u 2ta string parametr ega bolsin, 
